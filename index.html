@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="light">
-<head><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="LabCha"><meta name="theme-color" content="#FFF1C7"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
@@ -654,7 +654,7 @@ html[data-theme="dark"] .stepper button[aria-current="step"] .n{background:#2A1D
 .sugday .sdk .ic{fill:#D9741A;stroke:none;width:16px;height:16px}
 .sugday h2{font-size:clamp(1.4rem,3vw,2rem);margin:10px 0 2px;color:#2A1D0E}.sugday p{margin:0 0 12px;color:#3a2a10;font-weight:500}
 .sugday .btn.ghost{border-color:var(--ik);background:var(--surface);box-shadow:var(--sh2)}
-@media(max-width:640px){.sugday{flex-direction:column;align-items:flex-start;padding:18px}.sugday .sdcup{width:90px}}
+@media(max-width:640px){.sugday{flex-direction:row;align-items:center;gap:12px;padding:14px}.sugday .sdcup{width:58px}.sugday h2{font-size:1.2rem;margin:6px 0 2px}.sugday p{font-size:.78rem;margin:0 0 8px;line-height:1.3}.sugday .btn{padding:7px 11px;font-size:.78rem;min-height:36px}.sugday .btn.ghost{display:none}.sugday .sdk{font-size:.66rem;padding:2px 9px}}
 .bento.b3>*{grid-column:span 2}.bento.b3>:nth-child(1){background:var(--p4)}.bento.b3>:nth-child(2){background:var(--surface)}.bento.b3>:nth-child(3){background:var(--p1)}.bento.b3>:nth-child(3) .item{background:#FFFDF2;color:#2A1D0E}
 .bento.b3>:nth-child(3) h3,.bento.b3>:nth-child(3) .muted{color:#2A1D0E}
 @media(max-width:900px){.bento.b3>*{grid-column:span 6}}
@@ -682,8 +682,36 @@ input[type=color].sw{-webkit-appearance:none;appearance:none;background:none;ove
 @keyframes spWig{0%,100%{transform:rotate(0)}30%{transform:rotate(-9deg) scale(1.06)}65%{transform:rotate(7deg)}}
 @keyframes spOut{to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){#splash{animation:spOut .2s ease .4s forwards}#splash .dots i,#splash b,#splash small{animation:none;opacity:1;transform:none}}
+/* ===== app mode (celular), segue o layout do Figma ===== */
+@media(max-width:640px){
+.top .brand small{display:none}
+.marquee{display:none}
+.hero{position:relative;padding:20px 18px 20px;border-radius:28px;display:block}
+.hero>div:not(.cup){max-width:60%;position:relative;z-index:2}
+.hero h1{font-size:1.85rem;line-height:1.05;margin-bottom:8px}
+.hero p{font-size:.84rem;line-height:1.35;margin:0 0 12px}
+.hero .row{gap:8px;flex-direction:column;align-items:flex-start}
+.hero .btn{padding:9px 14px;font-size:.84rem;min-height:40px;white-space:nowrap;justify-content:flex-start}
+.hero .btn[data-a="lab-random-go"]{display:none}
+.hero .cup{display:block;position:absolute;right:12px;top:16px;width:92px;transform:rotate(6deg);z-index:1}
+.hero .sticker{display:grid;right:14px;left:auto;top:auto;bottom:14px;width:66px;height:66px;font-size:.62rem;z-index:3}
+.grid.g4{grid-template-columns:1fr 1fr;gap:12px}
+.stat .s{display:none}
+.stat{padding:14px 14px 12px;min-height:0}
+.stat .v{font-size:1.9rem;line-height:1.1}
+.stat .l{font-size:.78rem}
+.stat.c1,.stat.c3{transform:rotate(-1deg)}.stat.c2,.stat.c4{transform:rotate(1deg)}
+.pagehead.phero{padding:16px 18px;border-radius:24px;margin-bottom:14px}
+.phero p{display:none}
+.phero h1{font-size:1.55rem}
+.phero .bigic{transform:scale(.62);transform-origin:top right;opacity:.55}
+.stepper{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px 4px 8px;margin:0 -4px 8px}
+.stepper::-webkit-scrollbar{display:none}
+.stepper button{flex:none;white-space:nowrap;padding:5px 12px 5px 6px;min-height:36px;font-size:.84rem}
+.stepper .n{width:22px;height:22px;font-size:.72rem}
+}
 </style>
-</head>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="LabCha"><meta name="theme-color" content="#FFF1C7"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"></head>
 <body>
 <div id="splash" aria-hidden="true"><div class="dots"><i></i><i></i><i></i></div><b>LabCha</b><small>Laboratório do Toma Cha</small></div><script>setTimeout(function(){var e=document.getElementById("splash");e&&e.remove()},2500)</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
